@@ -40,9 +40,4 @@ public static class EndpointExtensions
     {
         return app.RequireAuthorization(permission);
     }
-
-    public static RouteHandlerBuilder WithIdempotency(this RouteHandlerBuilder builder)
-    {
-        return builder.AddEndpointFilter<IdempotencyFilter>();
-    }
 }
