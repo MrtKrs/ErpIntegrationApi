@@ -15,8 +15,8 @@ public abstract class PagedQueryValidator<TQuery> : AbstractValidator<TQuery>
             .InclusiveBetween(1, 100)
             .WithMessage("PageSize must be between 1 and 100.");
 
-        RuleFor(q => q.Search!.Trim())
-            .Length(3, 100)
+        RuleFor(q => q.Search)
+            .Must(search => search!.Trim().Length is >= 3 and <= 100)
             .WithMessage("Search term must be between 3 and 100 characters.")
             .When(q => !string.IsNullOrWhiteSpace(q.Search));
     }
