@@ -33,10 +33,6 @@ public static class DependencyInjection
 
         services.AddScoped<IEmailSender, LoggingEmailSender>();
 
-#pragma warning disable EXTEXP0018 // HybridCache is released; the API is stable in .NET 10.
-        services.AddHybridCache();
-#pragma warning restore EXTEXP0018
-
         return services;
     }
 
